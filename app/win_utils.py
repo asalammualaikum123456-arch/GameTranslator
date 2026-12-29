@@ -9,6 +9,10 @@ user32 = ctypes.windll.user32
 kernel32 = ctypes.windll.kernel32
 
 GWL_EXSTYLE = -20
+HWND_TOPMOST = -1
+SWP_NOMOVE = 0x0002
+SWP_NOSIZE = 0x0001
+SWP_NOACTIVATE = 0x0010
 WS_EX_TRANSPARENT = 0x00000020
 WS_EX_LAYERED = 0x00080000
 WS_EX_TOOLWINDOW = 0x00000080
@@ -89,6 +93,23 @@ def set_window_click_through(hwnd: int, enabled: bool) -> bool:
             new_style = (style | WS_EX_LAYERED) & ~WS_EX_TRANSPARENT
         user32.SetWindowLongW(hwnd, GWL_EXSTYLE, new_style)
         return True
+    except Exception:
+        return False
+
+
+def set_window_topmost(hwnd: int, enabled: bool = True) -> bool:
+    """Pastikan jendela tetap berada di lapisan atas Windows."""
+    try:
+        hwnd_insert_after = HWND_TOPMOST if enabled else -2
+        return bool(user32.SetWindowPos(
+            hwnd,
+            hwnd_insert_after,
+            0,
+            0,
+            0,
+            0,
+            SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+        ))
     except Exception:
         return False
 

@@ -3,7 +3,11 @@ from __future__ import annotations
 import tkinter as tk
 from typing import Any, Callable
 
-from app.win_utils import set_window_click_through, set_window_exclude_from_capture
+from app.win_utils import (
+    set_window_click_through,
+    set_window_exclude_from_capture,
+    set_window_topmost,
+)
 
 
 class SubtitleOverlay(tk.Toplevel):
@@ -22,9 +26,11 @@ class SubtitleOverlay(tk.Toplevel):
         self._on_toggle_lock = on_toggle_lock
         self._drag_start: tuple[int, int, int, int] | None = None
         self._resize_start: tuple[int, int, int, int] | None = None
+        self._topmost_job: str | None = None
 
         self.overrideredirect(True)
         self.attributes("-topmost", True)
+        self._schedule_topmost_refresh()
 
         self._container = tk.Frame(self, bg="#0B1220", highlightthickness=1, highlightbackground="#38BDF8")
         self._container.pack(fill="both", expand=True)
@@ -161,8 +167,23 @@ class SubtitleOverlay(tk.Toplevel):
 
         self.update_idletasks()
         hwnd = self.winfo_id()
+        set_window_topmost(hwnd, True)
         set_window_click_through(hwnd, click_through)
         set_window_exclude_from_capture(hwnd, exclude_capture)
+
+    def _schedule_topmost_refresh(self) -> None:
+        if self._topmost_job is not None:
+            self.after_cancel(self._topmost_job)
+        self._topmost_job = self.after(500, self._refresh_topmost)
+
+    def _refresh_topmost(self) -> None:
+        if not self.winfo_exists():
+            self._topmost_job = None
+            return
+        if self._cfg.get("visible", True):
+            self.attributes("-topmost", True)
+            set_window_topmost(self.winfo_id(), True)
+        self._topmost_job = self.after(500, self._refresh_topmost)
 
     def set_translation(self, original: str, translated: str) -> None:
         self._orig_lbl.configure(text=original.strip())
