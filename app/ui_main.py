@@ -757,12 +757,14 @@ class GameTranslateApp:
             self.cfg["overlay"]["width"] = positioned[2]
             self.cfg["overlay"]["height"] = positioned[3]
             save_config(self.cfg)
+            self.overlay.activate_game_mode()
             self._refresh_region_label()
             self.var_status.set(
                 f"Area dipilih: {region[2]}x{region[3]} px. "
-                "Overlay aktif di atas game; Auto-Translate akan berjalan."
+                "Overlay terjemahan langsung aktif di dalam zona game."
             )
             self.start_auto_watch()
+            self.root.withdraw()
 
         def on_cancel() -> None:
             self._snipper = None
@@ -966,9 +968,12 @@ class GameTranslateApp:
         if locked:
             self.btn_lock.configure(text="🔒 Overlay Terkunci (F11)")
             self.var_status.set("Overlay terkunci (mode tembus klik aktif agar tidak mengganggu game).")
+            self.overlay.activate_game_mode()
+            self.root.withdraw()
         else:
             self.btn_lock.configure(text="🔓 Kunci Overlay (F11)")
             self.var_status.set("Overlay dibuka — Anda bisa menggeser atau mengubah ukuran overlay.")
+            self.root.deiconify()
 
     def toggle_overlay_visibility(self) -> None:
         vis = not bool(self.cfg["overlay"].get("visible", True))

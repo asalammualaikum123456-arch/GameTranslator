@@ -9,12 +9,12 @@ Aplikasi desktop Windows untuk menerjemahkan teks dialog, subtitle, dan menu gam
   ```
 
 ## Instalasi di Laptop Windows
-Unduh `GameTranslator-Setup-V1.0.4.exe` dari GitHub Releases, jalankan installer, lalu pilih pintasan Start Menu atau Desktop untuk membuka aplikasi. Instalasi dan penyimpanan konfigurasi tidak memerlukan source code atau hak administrator.
+Unduh `GameTranslator-Setup-V1.0.5.exe` dari GitHub Releases, jalankan installer, lalu pilih pintasan Start Menu atau Desktop untuk membuka aplikasi. Instalasi dan penyimpanan konfigurasi tidak memerlukan source code atau hak administrator.
 
 ## Cara Pakai Saat Bermain Game
 1. Untuk hasil paling stabil, gunakan mode tampilan game **Borderless Windowed** atau **Windowed**. Overlay dipaksa tetap di lapisan atas Windows setiap 0.5 detik.
 2. Tekan **`F10`** (atau klik **Pilih Area**) lalu tarik kotak di sekitar area subtitle / kotak dialog game.
-3. Setelah memilih area, Auto-Translate langsung aktif. Overlay muncul tepat di bawah atau di atas zona teks game, terkunci, tembus klik, dan memperbarui terjemahan setiap teks dialog/ subtitle berubah. Tekan **`F11`** untuk membuka/mengunci kembali overlay dan **`F9`** untuk menghentikan/melanjutkan mode auto.
+3. Setelah memilih zona, jendela aplikasi otomatis disembunyikan dan Auto-Translate langsung aktif. Overlay menutup tepat zona teks yang dipilih di dalam game, terkunci, tembus klik, dan memperbarui terjemahan saat dialog/subtitle berubah. Tekan **`F11`** untuk membuka aplikasi kembali atau mengunci overlay; tekan **`F9`** untuk menghentikan/melanjutkan mode auto.
 4. Gunakan salah satu mode terjemahan:
    - **`F8`**: Tangkap & terjemahkan satu kali secara manual.
    - **`F9`**: Mode **Auto-Translate** — otomatis mendeteksi perubahan dialog pada layar dan langsung menerjemahkannya.

@@ -200,24 +200,28 @@ class SubtitleOverlay(tk.Toplevel):
     def position_for_capture_region(self, region: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
         region_x, region_y, region_w, region_h = region
         left, top, screen_w, screen_h = get_virtual_screen_rect()
-        width = max(280, region_w)
-        width = min(width, screen_w)
-        height = max(90, int(self._cfg.get("height", 155)))
-        x = region_x + max(0, (region_w - width) // 2)
-        x = max(left, min(x, left + screen_w - width))
-
-        below_y = region_y + region_h + 10
-        if below_y + height <= top + screen_h:
-            y = below_y
-        else:
-            y = region_y - height - 10
-            y = max(top, y)
+        width = max(90, min(region_w, screen_w))
+        height = max(45, min(region_h, screen_h))
+        x = max(left, min(region_x, left + screen_w - width))
+        y = max(top, min(region_y, top + screen_h - height))
 
         self.geometry(f"{width}x{height}+{x}+{y}")
         self.update_idletasks()
         if self._on_geometry_change:
             self._on_geometry_change(x, y, width, height)
         return x, y, width, height
+
+    def activate_game_mode(self) -> None:
+        self._header.pack_forget()
+        self._orig_lbl.pack_forget()
+        self._body.configure(padx=8, pady=6)
+        self._trans_lbl.configure(
+            justify="center",
+            anchor="center",
+        )
+        self.deiconify()
+        self.attributes("-topmost", True)
+        set_window_topmost(self.winfo_id(), True)
 
     def set_status_message(self, message: str) -> None:
         self._orig_lbl.configure(text="")
