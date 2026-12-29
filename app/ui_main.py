@@ -760,9 +760,9 @@ class GameTranslateApp:
             self._refresh_region_label()
             self.var_status.set(
                 f"Area dipilih: {region[2]}x{region[3]} px. "
-                "Overlay aktif di atas game; menerjemahkan..."
+                "Overlay aktif di atas game; Auto-Translate akan berjalan."
             )
-            self.trigger_single_capture()
+            self.start_auto_watch()
 
         def on_cancel() -> None:
             self._snipper = None
@@ -789,15 +789,7 @@ class GameTranslateApp:
 
     def toggle_auto_watch(self) -> None:
         if not self.auto_running:
-            reg = self.cfg.get("capture_region")
-            if not reg or len(reg) != 4:
-                messagebox.showwarning("Area Belum Dipilih", "Silakan pilih area subtitle/dialog game dulu (tekan F10).")
-                return
-            self.auto_running = True
-            self.btn_auto.configure(text="⏸ Auto-Translate (F9): AKTIF", style="Success.TButton")
-            self.var_status.set("Auto-Translate AKTIF — memantau perubahan teks di area game...")
-            self._last_frame = None
-            self._schedule_next_auto_tick(50)
+            self.start_auto_watch()
         else:
             self.auto_running = False
             if self._auto_job_id is not None:
@@ -805,6 +797,21 @@ class GameTranslateApp:
                 self._auto_job_id = None
             self.btn_auto.configure(text="▶ Auto-Translate (F9): MATI", style="TButton")
             self.var_status.set("Auto-Translate dimatikan.")
+
+    def start_auto_watch(self) -> None:
+        reg = self.cfg.get("capture_region")
+        if not reg or len(reg) != 4:
+            messagebox.showwarning("Area Belum Dipilih", "Silakan pilih area subtitle/dialog game dulu (tekan F10).")
+            return
+        if self._auto_job_id is not None:
+            self.root.after_cancel(self._auto_job_id)
+            self._auto_job_id = None
+        self.auto_running = True
+        self.btn_auto.configure(text="⏸ Auto-Translate (F9): AKTIF", style="Success.TButton")
+        self.var_status.set("Auto-Translate AKTIF — menerjemahkan teks baru langsung ke overlay.")
+        self._last_frame = None
+        self._last_ocr_text = ""
+        self._schedule_next_auto_tick(50)
 
     def _schedule_next_auto_tick(self, delay_ms: int | None = None) -> None:
         if not self.auto_running:
