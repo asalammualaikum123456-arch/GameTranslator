@@ -4,6 +4,7 @@ import tkinter as tk
 from typing import Any, Callable
 
 from app.win_utils import (
+    get_virtual_screen_rect,
     set_window_click_through,
     set_window_exclude_from_capture,
     set_window_topmost,
@@ -152,10 +153,13 @@ class SubtitleOverlay(tk.Toplevel):
             self._orig_lbl.pack_forget()
 
         if click_through:
+            self._header.pack_forget()
             self._title_lbl.configure(text="GameTranslateID  •  Terkunci (Tembus Klik)")
             self._lock_btn.configure(text="🔒 Terkunci (F11)", fg="#10B981")
             self._resize_grip.place_forget()
         else:
+            self._header.pack(fill="x", side="top")
+            self._header.pack_propagate(False)
             self._title_lbl.configure(text="GameTranslateID  •  Geser untuk memindah")
             self._lock_btn.configure(text="🔓 Terbuka (F11)", fg="#38BDF8")
             self._resize_grip.place(relx=1.0, rely=1.0, anchor="se")
@@ -186,8 +190,34 @@ class SubtitleOverlay(tk.Toplevel):
         self._topmost_job = self.after(500, self._refresh_topmost)
 
     def set_translation(self, original: str, translated: str) -> None:
+        self._cfg["visible"] = True
+        self.deiconify()
+        self.attributes("-topmost", True)
+        set_window_topmost(self.winfo_id(), True)
         self._orig_lbl.configure(text=original.strip())
         self._trans_lbl.configure(text=translated.strip() or "—")
+
+    def position_for_capture_region(self, region: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+        region_x, region_y, region_w, region_h = region
+        left, top, screen_w, screen_h = get_virtual_screen_rect()
+        width = max(280, region_w)
+        width = min(width, screen_w)
+        height = max(90, int(self._cfg.get("height", 155)))
+        x = region_x + max(0, (region_w - width) // 2)
+        x = max(left, min(x, left + screen_w - width))
+
+        below_y = region_y + region_h + 10
+        if below_y + height <= top + screen_h:
+            y = below_y
+        else:
+            y = region_y - height - 10
+            y = max(top, y)
+
+        self.geometry(f"{width}x{height}+{x}+{y}")
+        self.update_idletasks()
+        if self._on_geometry_change:
+            self._on_geometry_change(x, y, width, height)
+        return x, y, width, height
 
     def set_status_message(self, message: str) -> None:
         self._orig_lbl.configure(text="")

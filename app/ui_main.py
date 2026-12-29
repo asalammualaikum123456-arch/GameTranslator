@@ -743,11 +743,25 @@ class GameTranslateApp:
         def on_done(region: tuple[int, int, int, int]) -> None:
             self._snipper = None
             self.cfg["capture_region"] = list(region)
+            self.cfg["overlay"]["visible"] = True
+            self.cfg["overlay"]["click_through"] = True
             save_config(self.cfg)
             self._last_frame = None
             self._last_ocr_text = ""
+            self.var_ov_visible.set(True)
+            self.var_ov_lock.set(True)
+            self.overlay.apply_settings(self.cfg["overlay"])
+            positioned = self.overlay.position_for_capture_region(region)
+            self.cfg["overlay"]["x"] = positioned[0]
+            self.cfg["overlay"]["y"] = positioned[1]
+            self.cfg["overlay"]["width"] = positioned[2]
+            self.cfg["overlay"]["height"] = positioned[3]
+            save_config(self.cfg)
             self._refresh_region_label()
-            self.var_status.set(f"Area dipilih: {region[2]}x{region[3]} px. Menjalankan terjemahan...")
+            self.var_status.set(
+                f"Area dipilih: {region[2]}x{region[3]} px. "
+                "Overlay aktif di atas game; menerjemahkan..."
+            )
             self.trigger_single_capture()
 
         def on_cancel() -> None:
