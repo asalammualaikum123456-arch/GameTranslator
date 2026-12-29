@@ -1,0 +1,43 @@
+{
+  "source_lang": "auto",
+  "target_lang": "id",
+  "ocr_engine": "windows_ocr",
+  "translator_engine": "google",
+  "preprocess_mode": "auto",
+  "capture_region": null,
+  "auto_interval_ms": 900,
+  "diff_threshold": 3.5,
+  "clipboard_watch": false,
+  "merge_lines": true,
+  "hotkeys": {
+    "capture": "F8",
+    "auto_toggle": "F9",
+    "select_region": "F10",
+    "overlay_lock": "F11"
+  },
+  "overlay": {
+    "visible": true,
+    "click_through": false,
+    "exclude_from_capture": true,
+    "x": 220,
+    "y": 700,
+    "width": 860,
+    "height": 155,
+    "font_size": 16,
+    "opacity": 0.86,
+    "bg_color": "#0B1220",
+    "text_color": "#F8FAFC",
+    "orig_color": "#94A3B8",
+    "show_original": true
+  },
+  "api": {
+    "gemini_key": "",
+    "gemini_model": "gemini-2.5-flash",
+    "openai_base_url": "https://api.openai.com/v1",
+    "openai_key": "",
+    "openai_model": "gpt-4o-mini",
+    "libretranslate_url": "https://libretranslate.com/translate",
+    "libretranslate_key": "",
+    "tesseract_path": ""
+  }
+}
