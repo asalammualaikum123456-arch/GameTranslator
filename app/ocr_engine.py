@@ -19,7 +19,12 @@ from PIL import Image
 
 if getattr(sys, "frozen", False):
     _bundle_dir = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
-    WORKER_SCRIPT = _bundle_dir / "app" / "winrt_ocr_worker.ps1"
+    _worker_candidates = (
+        _bundle_dir / "app" / "winrt_ocr_worker.ps1",
+        _bundle_dir / "winrt_ocr_worker.ps1",
+        Path(sys.executable).resolve().parent / "app" / "winrt_ocr_worker.ps1",
+    )
+    WORKER_SCRIPT = next((path for path in _worker_candidates if path.is_file()), _worker_candidates[0])
 else:
     WORKER_SCRIPT = Path(__file__).resolve().parent / "winrt_ocr_worker.ps1"
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0

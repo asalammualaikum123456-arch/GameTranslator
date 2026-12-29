@@ -2,15 +2,17 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
 
 if getattr(sys, "frozen", False):
     APP_DIR = Path(sys.executable).resolve().parent
+    DATA_DIR = Path(os.environ.get("LOCALAPPDATA", APP_DIR)) / "GameTranslator" / "data"
 else:
     APP_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = APP_DIR / "data"
+    DATA_DIR = APP_DIR / "data"
 CONFIG_PATH = DATA_DIR / "config.json"
 PROFILES_PATH = DATA_DIR / "profiles.json"
 GLOSSARY_PATH = DATA_DIR / "glossary.json"

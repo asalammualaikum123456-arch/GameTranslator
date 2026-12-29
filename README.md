@@ -9,7 +9,7 @@ Aplikasi desktop Windows untuk menerjemahkan teks dialog, subtitle, dan menu gam
   ```
 
 ## Instalasi di Laptop Windows
-Unduh `GameTranslator-Setup-V1.0.0.exe` dari GitHub Releases, jalankan installer, lalu pilih pintasan Start Menu atau Desktop untuk membuka aplikasi.
+Unduh `GameTranslator-Setup-V1.0.1.exe` dari GitHub Releases, jalankan installer, lalu pilih pintasan Start Menu atau Desktop untuk membuka aplikasi. Instalasi dan penyimpanan konfigurasi tidak memerlukan source code atau hak administrator.
 
 ## Cara Pakai Saat Bermain Game
 1. Atur mode tampilan game ke **Borderless Windowed** atau **Windowed** (bukan Exclusive Fullscreen agar overlay bisa tampil di atas game).

@@ -1,5 +1,5 @@
 #define AppName "GameTranslator"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppPublisher "GameTranslateID"
 #define AppExeName "GameTranslateID.exe"
 
@@ -8,11 +8,12 @@ AppId={{B62F2E86-9A73-4D77-AE0F-1B57A6F7E4C1}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
-DefaultDirName={autopf}\{#AppName}
+PrivilegesRequired=lowest
+DefaultDirName={userappdata}\{#AppName}
 DefaultGroupName={#AppName}
 UninstallDisplayIcon={app}\{#AppExeName}
 OutputDir=..\installer
-OutputBaseFilename=GameTranslator-Setup-V1.0.0
+OutputBaseFilename=GameTranslator-Setup-V1.0.1
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
